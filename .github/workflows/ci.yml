@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # Monthly, to catch changes in new Go releases (peel follows encoding/json).
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Go ${{ matrix.go }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The minimum from go.mod, and the latest release.
+        go: ["1.27.x", "stable"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go }}
+
+      - name: Vet and test
+        run: |
+          go vet .
+          # tests/types_test.go repeats a json tag on purpose.
+          go vet -structtag=false ./tests
+          go test -race ./...
+
+      - name: Vet and test with chi
+        working-directory: chitest
+        run: |
+          go vet ./...
+          go test -race ./...

@@ -1,5 +1,8 @@
 # peel
 
+[![CI](https://github.com/supanygga/peel/actions/workflows/ci.yml/badge.svg)](https://github.com/supanygga/peel/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/supanygga/peel.svg)](https://pkg.go.dev/github.com/supanygga/peel)
+
 *Peel values off an HTTP request.*
 
 `peel` decodes an `*http.Request` into a struct: path params, query, headers and a JSON body, described by struct tags on one flat struct. Go 1.27, no dependencies outside the standard library, works with [chi](https://github.com/go-chi/chi) and `net/http.ServeMux`.

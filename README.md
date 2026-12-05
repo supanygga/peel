@@ -53,3 +53,7 @@ go get github.com/supanygga/peel
   3. [Field fill](docs/diagrams/03-field-fill.md): which source wins for one field.
   4. [Conversion](docs/diagrams/04-convert.md): how strings become typed values.
   5. [Brackets](docs/diagrams/05-brackets.md): how `items[0][name]` becomes slices, maps and structs.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
